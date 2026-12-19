@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}New interview — Interview Studio{% endblock %}
+{% block container_class %}container-narrow{% endblock %}
+{% block content %}
+<header class="page-header">
+  <p class="eyebrow">Step 1 · Plan</p>
+  <h1>New interview</h1>
+  <p class="lede">Add your resume and the job posting. The AI reads both and picks the topics to talk about.</p>
+</header>
+<form class="panel document-form" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form }}
+  <button type="submit" class="btn btn-primary">Make my plan</button>
+  <p class="muted">This can take up to a minute. The text of your files is sent to the AI provider.</p>
+</form>
+{% endblock %}

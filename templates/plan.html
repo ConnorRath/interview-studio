@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{% if plan %}{{ plan.role }}{% else %}Plan{% endif %} — Interview Studio{% endblock %}
+{% block container_class %}container-narrow{% endblock %}
+{% block content %}
+{% if plan %}
+<header class="page-header">
+  <p class="eyebrow">Your interview plan</p>
+  <h1>{{ plan.role }}</h1>
+  {% if plan.company %}<p class="lede">{{ plan.company }}</p>{% endif %}
+</header>
+{% for topic in plan.topics %}
+<section class="panel topic">
+  <p class="eyebrow">Topic {{ forloop.counter }}</p>
+  <h2>{{ topic.title }}</h2>
+  <p>{{ topic.opening_question }}</p>
+  <p class="muted"><strong>Why it matters:</strong> {{ topic.why_it_matters }}</p>
+  <p class="muted"><strong>Your resume:</strong> {{ topic.background }}</p>
+</section>
+{% endfor %}
+{% else %}
+<header class="page-header">
+  <p class="eyebrow">Your interview plan</p>
+  <h1>The plan didn't work</h1>
+  <p class="lede">Something went wrong while making it. Your documents are saved, so you can try again.</p>
+</header>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-primary">Try again</button>
+</form>
+{% endif %}
+{% endblock %}

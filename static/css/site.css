@@ -1492,3 +1492,24 @@ html[data-theme="dark"] .auth-error {
 .auth-form input {
   min-height: var(--control-h);
 }
+.document-form > div {
+  margin-bottom: var(--sp-5);
+}
+.document-form .helptext {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  margin-bottom: var(--sp-2);
+}
+.document-form .errorlist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--sp-2);
+  color: var(--bad);
+  font-size: var(--text-sm);
+}
+.document-form .btn {
+  margin-bottom: var(--sp-3);
+}
+.topic h2 {
+  margin: 0 0 var(--sp-3);
+}

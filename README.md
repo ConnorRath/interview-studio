@@ -13,8 +13,8 @@ flowchart LR
     D --> E([Ratings and feedback])
 ```
 
-All three steps work from the terminal. The website has a home page and login so far; pages
-for the three steps come next.
+All three steps work from the terminal. On the website you can log in, upload your documents
+and see the plan; the interview and grade pages come next.
 
 ## Code
 
@@ -27,6 +27,7 @@ for the three steps come next.
 | `ai/prompts.py` | Every prompt |
 | `ai/services.py` | Every model, voice, provider and timing setting. Swap services here |
 | `ai/terminal.py` | Runs each step without the website |
+| `studio/` | The website's pages, forms, file reading and database table |
 | `interview_studio/` | Django settings and URLs |
 | `templates/`, `static/` | Pages, one stylesheet and two small scripts |
 
