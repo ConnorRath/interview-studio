@@ -13,8 +13,8 @@ flowchart LR
     D --> E([Ratings and feedback])
 ```
 
-All three steps work from the terminal. On the website you can log in, upload your documents
-and see the plan; the interview and grade pages come next.
+All three steps work from the terminal. On the website you can make a plan and hold the
+interview; the grade page comes next.
 
 ## Code
 
@@ -27,9 +27,11 @@ and see the plan; the interview and grade pages come next.
 | `ai/prompts.py` | Every prompt |
 | `ai/services.py` | Every model, voice, provider and timing setting. Swap services here |
 | `ai/terminal.py` | Runs each step without the website |
-| `studio/` | The website's pages, forms, file reading and database table |
+| `studio/` | The website's pages, forms, file reading and database tables |
+| `studio/rooms.py` | Lets a browser into a LiveKit room and calls the voice agent |
+| `studio/management/commands/interviewer.py` | The voice agent for the website |
 | `interview_studio/` | Django settings and URLs |
-| `templates/`, `static/` | Pages, one stylesheet and two small scripts |
+| `templates/`, `static/` | Pages, one stylesheet and three small scripts |
 
 Built with Django, [LiveKit Agents](https://docs.livekit.io/agents/) for the conversation,
 Pydantic for structured outputs, and [OpenRouter](https://openrouter.ai) for the AI models.
@@ -59,6 +61,15 @@ to the AI providers through OpenRouter.
 
 ## Run the website
 
+Interviews need a [LiveKit Cloud](https://cloud.livekit.io) project; put its URL and keys in
+`.env`. Run these two programs side by side, each in its own terminal:
+
 ```powershell
 .venv\Scripts\python manage.py runserver
 ```
+
+```powershell
+.venv\Scripts\python manage.py interviewer
+```
+
+LiveKit carries the audio between your browser and the voice agent.

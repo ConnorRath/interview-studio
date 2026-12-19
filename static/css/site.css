@@ -1516,3 +1516,6 @@ html[data-theme="dark"] .auth-error {
 .studio main.container-narrow .btn {
   border-radius: 12px;
 }
+.call-status {
+  font-size: var(--text-lg);
+}

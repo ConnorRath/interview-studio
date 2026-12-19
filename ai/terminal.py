@@ -54,12 +54,11 @@ def plan(paths: list[str]) -> None:
 
 @server.rtc_session()
 async def interview(ctx: JobContext) -> None:
-    def finish(transcript: str) -> None:
-        TRANSCRIPT_FILE.write_text(transcript, encoding="utf-8")
-        print(f"\nInterview finished. Transcript saved to {TRANSCRIPT_FILE}")
-        signal.raise_signal(signal.SIGINT)  # close the terminal program
-
-    await hold_interview(ctx, load_plan(), finish)
+    turns = await hold_interview(ctx, load_plan())
+    transcript = "\n\n".join(f"{speaker}: {text}" for speaker, text in turns)
+    TRANSCRIPT_FILE.write_text(transcript, encoding="utf-8")
+    print(f"\nInterview finished. Transcript saved to {TRANSCRIPT_FILE}")
+    signal.raise_signal(signal.SIGINT)  # close the terminal program
 
 
 def grade() -> None:

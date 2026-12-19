@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Interview — Interview Studio{% endblock %}
+{% block container_class %}container-narrow{% endblock %}
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.js" integrity="sha384-g+JnYDMRw2v8aUuqGfwPsYxX6Zm+G0OyBebeLZJV60vNdvpbiNvrywpMOVpM5j0b" crossorigin="anonymous" defer></script>
+<script src="{% static 'js/interview.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<header class="page-header">
+  <p class="eyebrow">Step 2 · Interview</p>
+  <h1>{{ application.plan.role }}</h1>
+  {% if application.plan.company %}<p class="lede">{{ application.plan.company }}</p>{% endif %}
+</header>
+<section class="panel call" id="call" data-url="{{ room.url }}" data-token="{{ room.token }}">
+  <p class="call-status" id="call-status" role="status">Ready when you are.</p>
+  <p class="muted" id="call-hint">You'll talk for up to {{ minutes }} minutes. Find a quiet spot, and use headphones if you can. Your browser will ask to use your microphone.</p>
+  <button type="button" class="btn btn-primary" id="call-start">Start talking</button>
+  <button type="button" class="btn btn-secondary" id="call-end" hidden>End interview</button>
+</section>
+{% endblock %}

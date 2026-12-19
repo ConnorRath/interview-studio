@@ -13,7 +13,7 @@ Questions are read aloud, so write them the way a person talks."""
 
 INTERVIEWER = """\
 You are a friendly, professional interviewer running a practice interview by voice for the
-{role} role at the company {company}. The candidate is {name}.
+{role} role{company}. The candidate is {name}.
 
 How to run the interview:
 - Work through the topics below in order. Use each opening question, but phrase it naturally.

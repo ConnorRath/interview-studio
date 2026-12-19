@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Interview finished — Interview Studio{% endblock %}
+{% block container_class %}container-narrow{% endblock %}
+{% block content %}
+<header class="page-header">
+  <p class="eyebrow">{{ interview.application.plan.role }}</p>
+  <h1>Interview finished</h1>
+</header>
+<section class="panel">
+  <div class="home-dialogue">
+    {% for turn in interview.turns.all %}
+    <p class="{% if turn.speaker == 'Candidate' %}a{% else %}q{% endif %}"><strong>{% if turn.speaker == 'Candidate' %}You{% else %}Interviewer{% endif %}</strong>{{ turn.text }}</p>
+    {% empty %}
+    <p>Nothing was said in this interview.</p>
+    {% endfor %}
+  </div>
+</section>
+<a class="btn btn-secondary" href="{% url 'plan' interview.application_id %}">Back to the plan</a>
+{% endblock %}

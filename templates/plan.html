@@ -17,6 +17,10 @@
   <p class="muted"><strong>Your resume:</strong> {{ topic.background }}</p>
 </section>
 {% endfor %}
+<form method="post" action="{% url 'start_interview' application.pk %}">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-primary">Go to the interview</button>
+</form>
 {% else %}
 <header class="page-header">
   <p class="eyebrow">Your interview plan</p>

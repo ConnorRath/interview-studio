@@ -3,10 +3,13 @@ import logging
 
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
+from ai.interviewer import MINUTES
 from ai.plan import make_plan
 from studio.forms import ApplicationForm
-from studio.models import Application
+from studio.models import Application, Interview
+from studio.rooms import room_access
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +28,29 @@ def plan(request: HttpRequest, pk: int) -> HttpResponse:
     if request.method == "POST" and application.plan is None:  # the "Try again" button
         save_plan(application)
         return redirect("plan", pk)
-    return render(request, "plan.html", {"plan": application.plan})
+    return render(request, "plan.html", {"application": application, "plan": application.plan})
+
+
+@require_POST
+def start_interview(request: HttpRequest, pk: int) -> HttpResponse:
+    application = get_object_or_404(Application, pk=pk, owner=request.user, plan__isnull=False)
+    return redirect("interview", application.interview_set.create().pk)
+
+
+def interview(request: HttpRequest, pk: int) -> HttpResponse:
+    record = get_object_or_404(Interview, pk=pk, application__owner=request.user)
+    if record.ended_at:
+        return redirect("results", pk)  # interview.js watches for this redirect
+    return render(request, "interview.html", {
+        "application": record.application, "room": room_access(record.pk), "minutes": MINUTES,
+    })
+
+
+def results(request: HttpRequest, pk: int) -> HttpResponse:
+    record = get_object_or_404(
+        Interview, pk=pk, application__owner=request.user, ended_at__isnull=False
+    )
+    return render(request, "results.html", {"interview": record})
 
 
 def save_plan(application: Application) -> None:

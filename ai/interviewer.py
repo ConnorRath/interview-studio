@@ -4,7 +4,6 @@ LiveKit runs the conversation: it listens, notices when you have finished, gets 
 and speaks it. This file says who the interviewer is and when the interview ends.
 """
 import asyncio
-from collections.abc import Callable
 
 from livekit.agents import Agent, AgentSession, JobContext
 from livekit.agents.beta.tools import EndCallTool
@@ -42,23 +41,25 @@ class Interviewer(Agent):
         self.session.generate_reply(instructions=prompts.GREETING.format(minutes=MINUTES))
 
 
-async def hold_interview(
-    ctx: JobContext, plan: InterviewPlan, on_finish: Callable[[str], None]
-) -> None:
-    """Run one interview, then pass its transcript to on_finish."""
+async def hold_interview(ctx: JobContext, plan: InterviewPlan) -> list[tuple[str, str]]:
+    """Run one interview and return what was said, as (speaker, text) pairs."""
     session = services.voice_session()
-    session.on("close", lambda _: on_finish(transcript(session)))
+    closed = asyncio.Event()  # set when either side ends the interview
+    session.on("close", lambda _: closed.set())
     await session.start(agent=Interviewer(plan), room=ctx.room)
+    try:
+        await asyncio.wait_for(closed.wait(), MINUTES * 60)
+    except TimeoutError:
+        await session.say(prompts.TIME_UP)
+        session.shutdown()
+        await closed.wait()
+    return turns(session)
 
-    await asyncio.sleep(MINUTES * 60)
-    await session.say(prompts.TIME_UP)
-    session.shutdown()
 
-
-def transcript(session: AgentSession) -> str:
+def turns(session: AgentSession) -> list[tuple[str, str]]:
     names = {"assistant": "Interviewer", "user": "Candidate"}
-    return "\n\n".join(
-        f"{names[item.role]}: {item.text_content}"
+    return [
+        (names[item.role], item.text_content)
         for item in session.history.items
-        if item.type == "message" and item.role in names
-    )
+        if item.type == "message" and item.role in names and item.text_content
+    ]
