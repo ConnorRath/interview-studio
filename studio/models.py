@@ -19,6 +19,13 @@ class Interview(models.Model):
     application = models.ForeignKey(Application, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
     ended_at = models.DateTimeField(null=True, blank=True)  # set once its turns are saved
+    grade = models.JSONField(null=True, blank=True)  # an InterviewGrade, or None until graded
+
+    def transcript(self) -> str:
+        return "\n\n".join(f"{turn.speaker}: {turn.text}" for turn in self.turns.all())
+
+    def has_answers(self) -> bool:
+        return self.turns.filter(speaker="Candidate").exists()
 
 
 class Turn(models.Model):

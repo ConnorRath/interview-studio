@@ -45,7 +45,8 @@ async function start() {
   }, 20000);
 }
 
-// The voice agent saves the interview after the call ends. Once it has, this page redirects.
+// The voice agent saves the interview after the call ends. Once it has, this page's address
+// redirects, and the interview can be graded.
 async function finish() {
   clearTimeout(noAnswer);
   endButton.hidden = true;
@@ -53,7 +54,8 @@ async function finish() {
   for (let tries = 0; tries < 20; tries += 1) {
     const response = await fetch(location.href).catch(() => null);
     if (response?.redirected) {
-      location.assign(response.url);
+      show("Grading your interview…");
+      document.getElementById("grade-form").submit();
       return;
     }
     await new Promise((resolve) => setTimeout(resolve, 1000));

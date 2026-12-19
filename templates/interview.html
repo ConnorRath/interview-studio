@@ -9,13 +9,14 @@
 {% block content %}
 <header class="page-header">
   <p class="eyebrow">Step 2 · Interview</p>
-  <h1>{{ application.plan.role }}</h1>
-  {% if application.plan.company %}<p class="lede">{{ application.plan.company }}</p>{% endif %}
+  <h1>{{ plan.role }}</h1>
+  {% if plan.company %}<p class="lede">{{ plan.company }}</p>{% endif %}
 </header>
 <section class="panel call" id="call" data-url="{{ room.url }}" data-token="{{ room.token }}">
   <p class="call-status" id="call-status" role="status">Ready when you are.</p>
   <p class="muted" id="call-hint">You'll talk for up to {{ minutes }} minutes. Find a quiet spot, and use headphones if you can. Your browser will ask to use your microphone.</p>
   <button type="button" class="btn btn-primary" id="call-start">Start talking</button>
   <button type="button" class="btn btn-secondary" id="call-end" hidden>End interview</button>
+  <form id="grade-form" method="post" action="{% url 'grade' interview.pk %}" hidden>{% csrf_token %}</form>
 </section>
 {% endblock %}

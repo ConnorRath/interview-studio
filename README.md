@@ -13,8 +13,7 @@ flowchart LR
     D --> E([Ratings and feedback])
 ```
 
-All three steps work from the terminal. On the website you can make a plan and hold the
-interview; the grade page comes next.
+All three steps work on the website and from the terminal.
 
 ## Code
 

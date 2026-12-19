@@ -28,6 +28,7 @@ INTERVIEWER_MODEL = "deepseek/deepseek-v4.1-flash-1017"
 MODEL_HOST = {"only": ["nebius/fp4"], "allow_fallbacks": False}
 # Off, because a plan takes about 2 seconds without it and 14 with it.
 REASONING = "none"
+GIVE_UP_AFTER = 60  # seconds to wait for a plan or grade
 
 SPEECH_TO_TEXT_MODEL = "nvidia/parakeet-tdt-0.6b-v3"
 TEXT_TO_SPEECH_MODEL = "mistralai/voxtral-mini-tts-2603"
@@ -42,7 +43,7 @@ def ask(instructions: str, content: str, output: type[Output]) -> Output:
     """Make one AI call and return its answer as the given schema."""
     # The host enforces the schema's shape, but does not show the model its descriptions.
     schema = json.dumps(output.model_json_schema())
-    response = OpenAI(**OPENROUTER).chat.completions.parse(
+    response = OpenAI(**OPENROUTER, timeout=GIVE_UP_AFTER).chat.completions.parse(
         model=WRITING_MODEL,
         messages=[
             {"role": "system", "content": f"{instructions}\n\nAnswer as JSON in this format:\n{schema}"},

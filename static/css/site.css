@@ -1519,3 +1519,17 @@ html[data-theme="dark"] .auth-error {
 .call-status {
   font-size: var(--text-lg);
 }
+.feedback h2 {
+  font-size: var(--text-lg);
+  letter-spacing: -0.05rem;
+}
+.feedback h2:first-child {
+  margin-top: 0;
+}
+.feedback ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+details.panel .home-dialogue {
+  margin-top: var(--sp-4);
+}

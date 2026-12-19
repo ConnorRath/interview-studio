@@ -82,7 +82,7 @@ interview length.
 1. **Talk to it.** *Done.* The voice sounded natural and did not cut in, but it waited too
    long, so the longest wait was shortened. Fine-tune once the website works.
 2. **Grade.** *Done.* One call on a saved transcript.
-3. **Web pages** on the current design, connected to the voice agent.
+3. **Web pages** on the current design, connected to the voice agent. *Done.*
 4. **One-page README and a short demo video.**
 
 ## Later, not now

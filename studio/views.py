@@ -1,12 +1,15 @@
 """The website's pages. Every page needs a login, and shows only your own applications."""
 import logging
 
+from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from ai.grade import grade_interview
 from ai.interviewer import MINUTES
 from ai.plan import make_plan
+from ai.schemas import InterviewPlan
 from studio.forms import ApplicationForm
 from studio.models import Application, Interview
 from studio.rooms import room_access
@@ -42,15 +45,40 @@ def interview(request: HttpRequest, pk: int) -> HttpResponse:
     if record.ended_at:
         return redirect("results", pk)  # interview.js watches for this redirect
     return render(request, "interview.html", {
-        "application": record.application, "room": room_access(record.pk), "minutes": MINUTES,
+        "interview": record, "plan": record.application.plan,
+        "room": room_access(record.pk), "minutes": MINUTES,
     })
+
+
+@require_POST
+def grade(request: HttpRequest, pk: int) -> HttpResponse:
+    """Grade a finished interview once. The interview page asks for this when the call ends."""
+    record = get_object_or_404(
+        Interview, pk=pk, application__owner=request.user, ended_at__isnull=False
+    )
+    if record.grade is None and record.has_answers():
+        save_grade(request, record)
+    return redirect("results", pk)
 
 
 def results(request: HttpRequest, pk: int) -> HttpResponse:
     record = get_object_or_404(
         Interview, pk=pk, application__owner=request.user, ended_at__isnull=False
     )
-    return render(request, "results.html", {"interview": record})
+    return render(request, "results.html", {
+        "interview": record, "plan": record.application.plan, "grade": record.grade,
+    })
+
+
+def save_grade(request: HttpRequest, record: Interview) -> None:
+    try:
+        plan = InterviewPlan.model_validate(record.application.plan)
+        record.grade = grade_interview(plan, record.transcript()).model_dump()
+    except Exception as error:  # only its type is logged, as in save_plan
+        logger.error("Grade failed for interview %s: %s", record.pk, type(error).__name__)
+        messages.error(request, "Grading didn't work. Your interview is saved, so you can try again.")
+        return
+    record.save()
 
 
 def save_plan(application: Application) -> None:

@@ -1,19 +1,52 @@
 {% extends "base.html" %}
-{% block title %}Interview finished — Interview Studio{% endblock %}
+{% block title %}Results — Interview Studio{% endblock %}
 {% block container_class %}container-narrow{% endblock %}
 {% block content %}
 <header class="page-header">
-  <p class="eyebrow">{{ interview.application.plan.role }}</p>
-  <h1>Interview finished</h1>
+  <p class="eyebrow">Step 3 · Grade</p>
+  <h1>{% if grade %}How it went{% else %}Interview finished{% endif %}</h1>
+  <p class="lede">{{ plan.role }}{% if plan.company %}, {{ plan.company }}{% endif %}</p>
 </header>
-<section class="panel">
+{% if grade %}
+{% for topic in grade.topics %}
+<section class="panel topic">
+  <p class="eyebrow">{{ topic.title }}</p>
+  <h2>{{ topic.rating }} out of 4</h2>
+  <p>{{ topic.reason }}</p>
+</section>
+{% empty %}
+<section class="panel"><p>You didn't say enough about any topic to rate it.</p></section>
+{% endfor %}
+<section class="panel feedback">
+  {% if grade.strengths %}
+  <h2>What went well</h2>
+  <ul>{% for item in grade.strengths %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if grade.improvements %}
+  <h2>What to improve</h2>
+  <ul>{% for item in grade.improvements %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% endif %}
+  <h2>Practice next</h2>
+  <p>{{ grade.practice_next }}</p>
+</section>
+{% elif interview.has_answers %}
+<form class="panel" method="post" action="{% url 'grade' interview.pk %}">
+  {% csrf_token %}
+  <p>This interview hasn't been graded yet.</p>
+  <button type="submit" class="btn btn-primary">Grade my interview</button>
+</form>
+{% else %}
+<section class="panel"><p>You didn't answer any questions, so there is nothing to grade.</p></section>
+{% endif %}
+{% if interview.turns.all %}
+<details class="panel">
+  <summary>Transcript</summary>
   <div class="home-dialogue">
     {% for turn in interview.turns.all %}
     <p class="{% if turn.speaker == 'Candidate' %}a{% else %}q{% endif %}"><strong>{% if turn.speaker == 'Candidate' %}You{% else %}Interviewer{% endif %}</strong>{{ turn.text }}</p>
-    {% empty %}
-    <p>Nothing was said in this interview.</p>
     {% endfor %}
   </div>
-</section>
+</details>
+{% endif %}
 <a class="btn btn-secondary" href="{% url 'plan' interview.application_id %}">Back to the plan</a>
 {% endblock %}
