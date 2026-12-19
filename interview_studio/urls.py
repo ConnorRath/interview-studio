@@ -8,6 +8,7 @@ from studio import views
 
 urlpatterns = [
     path("", login_not_required(TemplateView.as_view(template_name="home.html")), name="home"),
+    path("applications/", views.applications, name="applications"),
     path("applications/new/", views.new_application, name="new_application"),
     path("applications/<int:pk>/", views.plan, name="plan"),
     path("applications/<int:pk>/interview/", views.start_interview, name="start_interview"),

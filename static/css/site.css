@@ -1533,3 +1533,23 @@ html[data-theme="dark"] .auth-error {
 details.panel .home-dialogue {
   margin-top: var(--sp-4);
 }
+.past-interviews {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--sp-4);
+}
+.past-interviews li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--sp-2);
+  padding: var(--sp-2) 0;
+  border-bottom: var(--border-hair);
+  font-size: var(--text-md);
+}
+@media (max-width: 600px) {
+  .site-header:has(.nav-logout) .brand-name {
+    display: none;
+  }
+}

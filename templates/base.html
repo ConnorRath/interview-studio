@@ -15,9 +15,10 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">IS</span>Interview Studio</a>
+      <a class="brand" href="{% url 'home' %}" aria-label="Interview Studio"><span class="brand-mark" aria-hidden="true">IS</span><span class="brand-name">Interview Studio</span></a>
       <nav class="site-nav" aria-label="Main">
         {% if user.is_authenticated %}
+        <a href="{% url 'applications' %}">Your interviews</a>
         <a href="{% url 'new_application' %}">New interview</a>
         <span class="nav-user">{{ user.username }}</span>
         <form class="nav-logout" method="post" action="{% url 'logout' %}">

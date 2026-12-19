@@ -2,6 +2,7 @@
 import logging
 
 from django.contrib import messages
+from django.db.models import Prefetch
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -15,6 +16,17 @@ from studio.models import Application, Interview
 from studio.rooms import room_access
 
 logger = logging.getLogger(__name__)
+
+
+def applications(request: HttpRequest) -> HttpResponse:
+    """Everything you have made, newest first. Interviews that never finished are left out."""
+    finished = Interview.objects.filter(ended_at__isnull=False).order_by("-ended_at")
+    records = (
+        Application.objects.filter(owner=request.user)
+        .order_by("-created_at")
+        .prefetch_related(Prefetch("interview_set", queryset=finished, to_attr="finished"))
+    )
+    return render(request, "applications.html", {"applications": records})
 
 
 def new_application(request: HttpRequest) -> HttpResponse:

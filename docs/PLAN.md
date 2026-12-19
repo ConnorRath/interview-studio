@@ -70,7 +70,8 @@ studio/           Django app: pages, forms, file reading
 - **Each step stands alone:** Plan returns data, Interview takes a plan and returns a
   transcript, Grade takes both. None of them touch the website or database.
 - **Three tables:** `Application`, `Interview`, `Turn`.
-- **Five pages:** home, new application, plan, interview, grade, using the current design.
+- **Six pages:** home, your interviews, new application, plan, interview, grade, using the
+  current design.
 - **Two programs to run:** the Django site and the voice agent. LiveKit's
   cloud carries the audio between the browser and the agent.
 

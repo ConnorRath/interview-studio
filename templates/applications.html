@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Your interviews — Interview Studio{% endblock %}
+{% block container_class %}container-narrow{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>Your interviews</h1>
+</header>
+{% for application in applications %}
+<section class="panel topic">
+  <p class="eyebrow">{{ application.created_at|date:"M j, Y" }}</p>
+  {% if application.plan %}
+  <h2>{{ application.plan.role }}</h2>
+  {% if application.plan.company %}<p>{{ application.plan.company }}</p>{% endif %}
+  {% if application.finished %}
+  <ul class="past-interviews">
+    {% for interview in application.finished %}
+    <li>
+      <a href="{% url 'results' interview.pk %}">Interview on {{ interview.ended_at|date:"M j, g:i A" }}</a>
+      <span class="muted">{% if interview.grade %}Graded{% else %}Not graded{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No finished interviews yet.</p>
+  {% endif %}
+  <a class="btn btn-secondary" href="{% url 'plan' application.pk %}">View plan</a>
+  {% else %}
+  <h2>Plan not finished</h2>
+  <p class="muted">Something went wrong while making this plan.</p>
+  <a class="btn btn-secondary" href="{% url 'plan' application.pk %}">Try again</a>
+  {% endif %}
+</section>
+{% empty %}
+<section class="panel">
+  <p>You haven't made a plan yet. Start with your resume and a job posting.</p>
+  <a class="btn btn-primary" href="{% url 'new_application' %}">New interview</a>
+</section>
+{% endfor %}
+{% endblock %}
