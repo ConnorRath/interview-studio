@@ -92,16 +92,18 @@
   </div>
 </section>
 
-{% if not user.is_authenticated %}
 <section class="home-cta" aria-labelledby="home-cta-heading" data-reveal>
   <div class="home-cta-copy">
     <p class="home-cta-tag"><span>Take the next step</span></p>
     <h2 id="home-cta-heading">Step into your<br>next interview.</h2>
     <div class="actions-row">
+      {% if user.is_authenticated %}
+      <a class="btn btn-primary btn-lg" href="{% url 'new_application' %}">New interview</a>
+      {% else %}
       <a class="btn btn-primary btn-lg" href="{% url 'login' %}">Sign in</a>
+      {% endif %}
     </div>
   </div>
   {% include "_door.html" %}
 </section>
-{% endif %}
 {% endblock %}
