@@ -30,7 +30,7 @@ All three steps work on the website and from the terminal.
 | `studio/rooms.py` | Lets a browser into a LiveKit room and calls the voice agent |
 | `studio/management/commands/interviewer.py` | The voice agent for the website |
 | `interview_studio/` | Django settings and URLs |
-| `templates/`, `static/` | Pages, one stylesheet and three small scripts |
+| `templates/`, `static/` | Pages, one stylesheet and four small scripts |
 
 Built with Django, [LiveKit Agents](https://docs.livekit.io/agents/) for the conversation,
 Pydantic for structured outputs, and [OpenRouter](https://openrouter.ai) for the AI models.
@@ -71,4 +71,13 @@ Interviews need a [LiveKit Cloud](https://cloud.livekit.io) project; put its URL
 .venv\Scripts\python manage.py interviewer
 ```
 
-LiveKit carries the audio between your browser and the voice agent.
+LiveKit carries the audio between your browser and the voice agent. Stopping the voice agent
+during an interview loses that interview.
+
+## Run the tests
+
+```powershell
+.venv\Scripts\python manage.py test
+```
+
+They are offline: every AI call is mocked, and they use a temporary database.
