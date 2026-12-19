@@ -17,9 +17,10 @@ server = AgentServer(host="127.0.0.1")  # its status page stays on this computer
 @server.rtc_session(agent_name=AGENT_NAME)
 async def interview(ctx: JobContext) -> None:
     record = await Interview.objects.select_related("application").aget(pk=int(ctx.job.metadata))
-    turns = await hold_interview(ctx, InterviewPlan.model_validate(record.application.plan))
-    await sync_to_async(save)(record, turns)
-    await ctx.delete_room()  # tells the browser the interview is over
+    if record.ended_at is None:  # reloading the page mid-interview can call us back too late
+        turns = await hold_interview(ctx, InterviewPlan.model_validate(record.application.plan))
+        await sync_to_async(save)(record, turns)
+    await ctx.delete_room(ctx.job.room.name)  # tells the browser the interview is over
 
 
 def save(record: Interview, turns: list[tuple[str, str]]) -> None:

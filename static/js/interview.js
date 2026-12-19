@@ -33,16 +33,17 @@ async function start() {
   }
   try {
     await room.connect(call.dataset.url, call.dataset.token);
-    room.on(RoomEvent.Disconnected, finish);
-    await room.localParticipant.publishTrack(microphone);
   } catch {
+    microphone.stop();
     show("Couldn't connect.", "Check your internet connection, then reload this page.");
     return;
   }
+  room.on(RoomEvent.Disconnected, finish);
   endButton.hidden = false;
   noAnswer = setTimeout(() => {
-    show("The interviewer hasn't joined.", "Check that the voice agent is running: manage.py interviewer");
+    show("The interviewer isn't answering.", "Check that the voice agent is running (manage.py interviewer) and shows no errors.");
   }, 20000);
+  await room.localParticipant.publishTrack(microphone).catch(() => room.disconnect());
 }
 
 // The voice agent saves the interview after the call ends. Once it has, this page's address
@@ -65,10 +66,10 @@ async function finish() {
 
 room.on(RoomEvent.TrackSubscribed, (track) => call.append(track.attach()));
 room.on(RoomEvent.ParticipantAttributesChanged, (changed) => {
-  const state = AGENT_STATES[changed["lk.agent.state"]];
-  if (!state) return;
-  clearTimeout(noAnswer);
-  show(state);
+  const state = changed["lk.agent.state"];
+  if (!(state in AGENT_STATES)) return;
+  if (state === "speaking") clearTimeout(noAnswer); // it can join and still fail to speak
+  show(AGENT_STATES[state]);
 });
 startButton.addEventListener("click", start);
 endButton.addEventListener("click", () => room.disconnect());

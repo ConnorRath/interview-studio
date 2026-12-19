@@ -46,6 +46,7 @@ async def hold_interview(ctx: JobContext, plan: InterviewPlan) -> list[tuple[str
     session = services.voice_session()
     closed = asyncio.Event()  # set when either side ends the interview
     session.on("close", lambda _: closed.set())
+    ctx.room.on("disconnected", lambda _: closed.set())  # or our own connection is lost
     await session.start(agent=Interviewer(plan), room=ctx.room)
     try:
         await asyncio.wait_for(closed.wait(), MINUTES * 60)

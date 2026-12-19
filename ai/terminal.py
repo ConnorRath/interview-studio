@@ -22,7 +22,7 @@ PLAN_FILE = Path("local/plan.json")
 TRANSCRIPT_FILE = Path("local/transcript.txt")
 GRADE_FILE = Path("local/grade.json")
 
-server = AgentServer()
+server = AgentServer(host="127.0.0.1")
 
 
 def read_document(path: str) -> str:
