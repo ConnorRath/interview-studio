@@ -17,7 +17,9 @@ class InterviewPlan(BaseModel):
     candidate_name: str = Field(description="First name only. Empty if the resume has no name.")
     role: str
     company: str = Field(description="Empty if the posting does not name one.")
-    topics: list[Topic] = Field(description="4 to 6 topics, in the order to discuss them.")
+    topics: list[Topic] = Field(
+        min_length=4, max_length=6, description="4 to 6 topics, in the order to discuss them."
+    )
 
 
 class TopicGrade(BaseModel):

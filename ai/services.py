@@ -3,6 +3,7 @@
 To swap a model, voice or provider, or to change the timing, edit this file and nothing else.
 Everything currently goes through one OpenRouter account.
 """
+import json
 import os
 from typing import TypeVar
 
@@ -21,10 +22,13 @@ OPENROUTER = {
     "api_key": os.environ["OPENROUTER_API_KEY"],
     "base_url": "https://openrouter.ai/api/v1",
 }
-FAST_HOSTS = {"order": ["cerebras", "groq"]}  # OpenRouter tries these companies first
+WRITING_MODEL = "deepseek/deepseek-v4.1-flash-1017"  # plans and grades
+INTERVIEWER_MODEL = "deepseek/deepseek-v4.1-flash-1017"
+# Both models run on this host only. If it is down, calls fail instead of going elsewhere.
+MODEL_HOST = {"only": ["nebius/fp4"], "allow_fallbacks": False}
+# Off, because a plan takes about 2 seconds without it and 14 with it.
+REASONING = "none"
 
-WRITING_MODEL = "anthropic/claude-haiku-5.5"  # plans and grades
-INTERVIEWER_MODEL = "anthropic/claude-haiku-5.5"
 SPEECH_TO_TEXT_MODEL = "nvidia/parakeet-tdt-0.6b-v3"
 TEXT_TO_SPEECH_MODEL = "mistralai/voxtral-mini-tts-2603"
 VOICE = "en_paul_neutral"
@@ -36,14 +40,17 @@ WAIT_WHEN_THINKING = 3.0  # you sound like you are mid-thought
 
 def ask(instructions: str, content: str, output: type[Output]) -> Output:
     """Make one AI call and return its answer as the given schema."""
+    # The host enforces the schema's shape, but does not show the model its descriptions.
+    schema = json.dumps(output.model_json_schema())
     response = OpenAI(**OPENROUTER).chat.completions.parse(
         model=WRITING_MODEL,
         messages=[
-            {"role": "system", "content": instructions},
+            {"role": "system", "content": f"{instructions}\n\nAnswer as JSON in this format:\n{schema}"},
             {"role": "user", "content": content},
         ],
         response_format=output,
-        extra_body={"provider": {**FAST_HOSTS, "require_parameters": True}},
+        reasoning_effort=REASONING,
+        extra_body={"provider": {**MODEL_HOST, "require_parameters": True}},
     )
     return response.choices[0].message.parsed
 
@@ -55,7 +62,7 @@ def voice_session() -> AgentSession:
     return AgentSession(
         stt=livekit_openai.STT(model=SPEECH_TO_TEXT_MODEL, use_realtime=False, **OPENROUTER),
         llm=livekit_openai.LLM.with_openrouter(
-            model=INTERVIEWER_MODEL, provider=FAST_HOSTS, reasoning_effort="low", **OPENROUTER
+            model=INTERVIEWER_MODEL, provider=MODEL_HOST, reasoning_effort=REASONING, **OPENROUTER
         ),
         tts=livekit_openai.TTS(
             model=TEXT_TO_SPEECH_MODEL, voice=VOICE, response_format="mp3", **OPENROUTER
