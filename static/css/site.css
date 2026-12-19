@@ -359,7 +359,7 @@ textarea {
   line-height: 1.6;
 }
 input[type=file] {
-  padding: var(--sp-2) 0;
+  padding: var(--sp-2);
 }
 input[type=file]::file-selector-button {
   border: var(--border-hair);
@@ -1512,4 +1512,7 @@ html[data-theme="dark"] .auth-error {
 }
 .topic h2 {
   margin: 0 0 var(--sp-3);
+}
+.studio main.container-narrow .btn {
+  border-radius: 12px;
 }
