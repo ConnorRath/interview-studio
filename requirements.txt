@@ -1,0 +1,8 @@
+# Python 3.12
+Django==5.2.18
+livekit-agents[openai]==1.9.6
+openai==3.74.1
+pydantic==2.13.5
+pypdf==6.18.0
+python-docx==1.2.0
+python-dotenv==1.2.3

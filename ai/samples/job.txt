@@ -1,0 +1,18 @@
+Backend Engineer, Fernway Health
+
+Fernway Health makes scheduling software for small clinics. You will join a team of six.
+
+What you will do
+- Build and maintain Python services and REST APIs used by clinics every day.
+- Design PostgreSQL schemas and improve slow queries.
+- Help run our services on AWS and take part in the on-call rotation.
+- Work with support and product to turn clinic feedback into improvements.
+
+What we are looking for
+- Two or more years of professional Python experience.
+- Solid SQL and API design skills.
+- A habit of writing tests and reviewing code.
+- Clear communication with people who are not engineers.
+
+Nice to have
+- AWS, Docker, or experience with health data privacy.

@@ -1,0 +1,62 @@
+<div class="home-door-art" aria-hidden="true">
+  <svg class="home-door-scene" viewBox="0 0 800 760" width="800" height="760" fill="none" focusable="false" aria-hidden="true">
+    {% comment %}
+    One projected U-shaped solid, not separately skewed faces.
+    World: outer x +/-210, height 650; opening x +/-140, height 575;
+    front z=0, back z=160; every foot and the spill lie on y=0.
+    At theta=20deg: q=1000-sin(theta)*x+cos(theta)*z;
+    screen=(470+850*(cos(theta)*x+sin(theta)*z)/q, 300+850*(400-y)/q).
+    Horizontal vanishing point=(-1865.36,300); depth=(779.37,300).
+    Keep shared vertices identical when adjusting shading.
+    {% endcomment %}
+    <defs>
+      <linearGradient id="door-face" x1="330" y1="90" x2="650" y2="660" gradientUnits="userSpaceOnUse">
+        <stop stop-color="var(--door-face-light)"/><stop offset="1" stop-color="var(--door-face-dark)"/>
+      </linearGradient>
+      <linearGradient id="door-edge" x1="650" y1="350" x2="670" y2="350" gradientUnits="userSpaceOnUse">
+        <stop stop-color="var(--door-edge-light)"/><stop offset="1" stop-color="var(--door-edge-dark)"/>
+      </linearGradient>
+      <linearGradient id="door-room" x1="420" y1="190" x2="610" y2="600" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#102c9e"/><stop offset=".6" stop-color="#2855e8"/><stop offset="1" stop-color="#477bff"/>
+      </linearGradient>
+      <linearGradient id="door-reveal" x1="365" y1="360" x2="418" y2="360" gradientUnits="userSpaceOnUse">
+        <stop stop-color="var(--door-reveal)"/><stop offset="1" stop-color="#6689ff"/>
+      </linearGradient>
+      <linearGradient id="door-ceiling" x1="490" y1="145" x2="505" y2="180" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#a4adf0"/><stop offset="1" stop-color="#4c6cde"/>
+      </linearGradient>
+      <linearGradient id="door-floor" x1="510" y1="585" x2="490" y2="654" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#4779ff"/><stop offset="1" stop-color="#b4e5ff"/>
+      </linearGradient>
+      <linearGradient id="door-spill" x1="475" y1="638" x2="323" y2="830" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#b5e6ff" stop-opacity=".85"/><stop offset=".45" stop-color="#5887ff" stop-opacity=".4"/><stop offset="1" stop-color="#6c8fff" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="door-halo">
+        <stop stop-color="#87c6ff" stop-opacity=".65"/><stop offset="1" stop-color="#6299ff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="door-soft-shadow" x="-50%" y="-150%" width="200%" height="400%">
+        <feGaussianBlur stdDeviation="14"/>
+      </filter>
+      <filter id="door-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch" seed="8" result="grain"/>
+        <feColorMatrix in="grain" type="saturate" values="0" result="mono"/>
+        <feComponentTransfer in="mono" result="faint"><feFuncA type="linear" slope=".12"/></feComponentTransfer>
+        <feBlend in="SourceGraphic" in2="faint" mode="soft-light"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+    </defs>
+    <ellipse cx="517" cy="636" rx="174" ry="21" fill="var(--door-shadow)" opacity=".2" filter="url(#door-soft-shadow)"/>
+    <path d="M363.29 624.46 587.45 657.10 481.67 853.90 164.92 779.15Z" fill="url(#door-spill)"/>
+    <ellipse cx="474" cy="644" rx="149" ry="47" fill="url(#door-halo)"/>
+    <path d="M415.50 175.86 613.62 165.08V608.40L415.50 583.75Z" fill="url(#door-room)"/>
+    <path d="M363.29 158.05 415.50 175.86V583.75L363.29 624.46Z" fill="url(#door-reveal)"/>
+    <path d="M363.29 158.05 587.45 143.77 613.62 165.08 415.50 175.86Z" fill="url(#door-ceiling)"/>
+    <path d="M415.50 583.75 613.62 608.40 587.45 657.10 363.29 624.46Z" fill="url(#door-floor)"/>
+    <g class="home-door-frame" filter="url(#door-grain)">
+      <path d="M650.71 71.06 668.65 102.97V615.24L650.71 666.31Z" fill="url(#door-edge)"/>
+      <path d="M313.51 101.74 650.71 71.06V666.31L587.45 657.10V143.77L363.29 158.05V624.46L313.51 617.22Z" fill="url(#door-face)"/>
+      <path d="M313.51 101.74 650.71 71.06" stroke="var(--door-highlight)" stroke-opacity=".5"/>
+    </g>
+    <path d="M363.29 624.46 587.45 657.10" stroke="#d6efff" stroke-opacity=".8" stroke-width="2"/>
+  </svg>
+</div>

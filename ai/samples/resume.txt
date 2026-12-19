@@ -1,0 +1,24 @@
+Jordan Avery
+Software Developer
+
+EXPERIENCE
+
+Software Developer, Larkfield Logistics (2023 to present)
+- Built and maintain a Django application that 40 warehouse staff use to track shipments.
+- Moved a nightly inventory import from a manual spreadsheet to a scheduled Python job,
+  cutting the work from two hours a day to a ten minute check.
+- Investigate production problems and write short summaries for the operations team.
+
+IT Support Specialist, Brightwater College (2020 to 2023)
+- Resolved around 25 support tickets a week for students and staff.
+- Wrote a PowerShell script that set up new laptops, reducing setup from 90 to 30 minutes.
+- Trained four student workers.
+
+PROJECTS
+- Recipe finder: a small web app using Python, PostgreSQL and a language model API.
+
+SKILLS
+Python, Django, SQL, JavaScript, PowerShell, Git
+
+EDUCATION
+B.S. Computer Science, 2023

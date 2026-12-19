@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Interview Studio — AI interviews built around you{% endblock %}
+{% block container_class %}container-landing{% endblock %}
+{% block extra_head %}<script src="{% static 'js/home.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow" data-reveal>AI mock interviews · your experience, your next role</p>
+  <h1 class="hero-title" data-reveal data-reveal-delay="1">Walk in<br>already knowing<br>the room.</h1>
+  <p class="hero-lede" data-reveal data-reveal-delay="2">
+    Share your resume and a job posting, talk through a mock interview out loud, and find out what to practice next.
+  </p>
+  <div class="actions-row" data-reveal data-reveal-delay="2">
+    <a class="btn btn-primary btn-lg" href="#journey">See how it works</a>
+  </div>
+  <div class="hero-mock" data-reveal data-reveal-delay="2" role="group" aria-label="Example interview conversation">
+    <div class="mock-window">
+      <div class="mock-window-bar"><span></span><span></span><span></span></div>
+      <div class="mock-body">
+        <p class="mono-label">Example conversation · backend engineer</p>
+        <div class="home-dialogue">
+          <p class="q"><strong>Interviewer</strong>Tell me about a change you made to a live service.</p>
+          <p class="a"><strong>You</strong>I led an API migration and released it in stages.</p>
+          <p class="q"><strong>Interviewer</strong>How did you decide it was safe to continue?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="journey-wrap" id="journey" aria-label="How it works" tabindex="-1">
+  <div class="journey-head" data-reveal>
+    <p class="eyebrow">How it works</p>
+    <h2>Plan. Interview.<br>Grade.</h2>
+  </div>
+  <div class="journey-canvas">
+    <article class="stage stage--left" data-stage>
+      <div class="stage-inner">
+        <p class="process-pill mono-label">Step 1 · Plan</p>
+        <div class="stage-copy">
+          <h3>Questions about you and this job.</h3>
+          <p class="journey-step-copy">The AI reads your resume and the job posting, then picks the topics that matter most.</p>
+        </div>
+        <div class="journey-step-mock">
+          <div class="mock-panel">
+            <p class="mono-label">Example plan · backend engineer</p>
+            <ul class="home-mock-list">
+              <li>Python in production</li>
+              <li>Designing an API</li>
+              <li>Explaining problems to other teams</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+    {% include "_connector.html" with side="a" tag="Plan ready" %}
+    <article class="stage stage--right" data-stage>
+      <div class="stage-inner">
+        <p class="process-pill mono-label">Step 2 · Interview</p>
+        <div class="stage-copy">
+          <h3>A conversation, out loud.</h3>
+          <p class="journey-step-copy">The interviewer listens, follows up on vague answers, and gives you time to think.</p>
+        </div>
+        <div class="journey-step-mock">
+          <div class="mock-panel">
+            <p class="mono-label">Example follow-up</p>
+            <div class="home-dialogue">
+              <p class="a"><strong>You</strong>We made the import a lot faster.</p>
+              <p class="q"><strong>Interviewer</strong>How much faster, and how did you measure it?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    {% include "_connector.html" with side="b" tag="Transcript saved" %}
+    <article class="stage stage--left" data-stage>
+      <div class="stage-inner">
+        <p class="process-pill mono-label">Step 3 · Grade</p>
+        <div class="stage-copy">
+          <h3>Honest feedback you can use.</h3>
+          <p class="journey-step-copy">Each topic gets a rating with a reason, plus one thing to practice next.</p>
+        </div>
+        <div class="journey-step-mock">
+          <div class="mock-panel">
+            <p class="mono-label">Example grade · designing an API</p>
+            <p class="home-mock-heading">3 out of 4</p>
+            <p>You explained your choice clearly. Say how you knew it worked.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% if not user.is_authenticated %}
+<section class="home-cta" aria-labelledby="home-cta-heading" data-reveal>
+  <div class="home-cta-copy">
+    <p class="home-cta-tag"><span>Take the next step</span></p>
+    <h2 id="home-cta-heading">Step into your<br>next interview.</h2>
+    <div class="actions-row">
+      <a class="btn btn-primary btn-lg" href="{% url 'login' %}">Sign in</a>
+    </div>
+  </div>
+  {% include "_door.html" %}
+</section>
+{% endif %}
+{% endblock %}

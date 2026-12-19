@@ -1,0 +1,63 @@
+# Interview Studio
+
+Give it your resume and a job posting. It holds a spoken mock interview, then grades it.
+
+This is a focused rewrite of a larger prototype. [The plan](docs/PLAN.md) explains what was
+kept, what was left out, and what comes next.
+
+```mermaid
+flowchart LR
+    A([Resume and job]) --> B[Plan<br/>1 AI call]
+    B --> C[Interview<br/>live voice agent]
+    C --> D[Grade<br/>1 AI call]
+    D --> E([Ratings and feedback])
+```
+
+All three steps work from the terminal. The website has a home page and login so far; pages
+for the three steps come next.
+
+## Code
+
+| File | What it does |
+|---|---|
+| `ai/plan.py` | Turns a resume and job posting into 4 to 6 interview topics |
+| `ai/interviewer.py` | The voice agent that holds the interview |
+| `ai/grade.py` | Rates the transcript and suggests what to practice |
+| `ai/schemas.py` | The structured outputs the AI must return |
+| `ai/prompts.py` | Every prompt |
+| `ai/services.py` | Every model, voice, provider and timing setting. Swap services here |
+| `ai/terminal.py` | Runs each step without the website |
+| `interview_studio/` | Django settings and URLs |
+| `templates/`, `static/` | Pages, one stylesheet and two small scripts |
+
+Built with Django, [LiveKit Agents](https://docs.livekit.io/agents/) for the conversation,
+Pydantic for structured outputs, and [OpenRouter](https://openrouter.ai) for the AI models.
+
+## Setup
+
+You need Python 3.12 and an OpenRouter key. In PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+Copy-Item .env.example .env   # then fill it in
+.venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py createsuperuser
+```
+
+## Try the interview
+
+```powershell
+.venv\Scripts\python -m ai.terminal plan ai\samples\resume.txt ai\samples\job.txt
+.venv\Scripts\python -m ai.terminal console
+.venv\Scripts\python -m ai.terminal grade
+```
+
+Results are saved in `local/`, which Git ignores. Resume, job and interview content is sent
+to the AI providers through OpenRouter.
+
+## Run the website
+
+```powershell
+.venv\Scripts\python manage.py runserver
+```

@@ -1,0 +1,12 @@
+<div class="connector connector--{{ side }}" data-connector aria-hidden="true">
+  <svg viewBox="0 0 940 240" fill="none" focusable="false">
+    {% if side == "a" %}
+    <path class="connector-muted" d="M1 0V92C1 104.15 10.85 114 23 114H917C929.15 114 939 123.85 939 136V240" stroke="currentColor" stroke-width="2"/>
+    <path class="connector-blue" d="M1 0V92C1 104.15 10.85 114 23 114H917C929.15 114 939 123.85 939 136V240" stroke="currentColor" stroke-width="2.5"/>
+    {% else %}
+    <path class="connector-muted" d="M939 0V92C939 104.15 929.15 114 917 114H23C10.85 114 1 123.85 1 136V240" stroke="currentColor" stroke-width="2"/>
+    <path class="connector-blue" d="M939 0V92C939 104.15 929.15 114 917 114H23C10.85 114 1 123.85 1 136V240" stroke="currentColor" stroke-width="2.5"/>
+    {% endif %}
+  </svg>
+  <p class="process-tag mono-label">{{ tag }}</p>
+</div>
