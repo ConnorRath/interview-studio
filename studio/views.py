@@ -77,6 +77,8 @@ def results(request: HttpRequest, pk: int) -> HttpResponse:
     record = get_object_or_404(
         Interview, pk=pk, application__owner=request.user, ended_at__isnull=False
     )
+    for topic in record.grade["topics"] if record.grade else []:
+        topic["answer"] = record.find_answer(topic.get("quote", ""))  # shown only if really said
     return render(request, "results.html", {
         "interview": record, "plan": record.application.plan, "grade": record.grade,
     })

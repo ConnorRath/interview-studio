@@ -13,6 +13,9 @@
   <p class="eyebrow">{{ topic.title }}</p>
   <h2>{{ topic.rating }} out of 4</h2>
   <p>{{ topic.reason }}</p>
+  {% if topic.answer %}
+  <blockquote>“{{ topic.quote }}” <a href="#turn-{{ topic.answer.pk }}">See your answer</a></blockquote>
+  {% endif %}
 </section>
 {% empty %}
 <section class="panel"><p>You didn't say enough about any topic to rate it.</p></section>
@@ -43,7 +46,7 @@
   <summary>Transcript</summary>
   <div class="home-dialogue">
     {% for turn in interview.turns.all %}
-    <p class="{% if turn.speaker == 'Candidate' %}a{% else %}q{% endif %}"><strong>{% if turn.speaker == 'Candidate' %}You{% else %}Interviewer{% endif %}</strong>{{ turn.text }}</p>
+    <p id="turn-{{ turn.pk }}" class="{% if turn.speaker == 'Candidate' %}a{% else %}q{% endif %}"><strong>{% if turn.speaker == 'Candidate' %}You{% else %}Interviewer{% endif %}</strong>{{ turn.text }}</p>
     {% endfor %}
   </div>
 </details>

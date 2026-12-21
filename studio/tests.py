@@ -20,7 +20,10 @@ from studio.rooms import AGENT_NAME, room_access
 TOPIC = Topic(title="APIs", why_it_matters="Why", background="Built one", opening_question="How?")
 PLAN = InterviewPlan(candidate_name="Jo", role="Engineer", company="Acme", topics=[TOPIC] * 4)
 GRADE = InterviewGrade(
-    topics=[TopicGrade(title="APIs", rating=3, reason="Clear example")],
+    topics=[
+        TopicGrade(title="APIs", rating=3, reason="Clear example", quote="like THIS."),
+        TopicGrade(title="SQL", rating=1, reason="Vague", quote="Words never said"),
+    ],
     strengths=["Specific"], improvements=["Results"], practice_next="Numbers",
 )
 PDF = b"""%PDF-1.4
@@ -124,6 +127,9 @@ class WebsiteTests(TestCase):
             for _ in range(2):
                 self.assertContains(self.client.post(f"{page}grade/", follow=True), "3 out of 4")
         grade_interview.assert_called_once_with(PLAN, "Interviewer: How?\n\nCandidate: Like this")
+        response = self.client.get(f"{page}results/")
+        self.assertContains(response, f'href="#turn-{interview.turns.last().pk}"')
+        self.assertNotContains(response, "Words never said")
 
     @patch("studio.views.grade_interview")
     def test_interview_without_answers_is_not_graded(self, grade_interview) -> None:

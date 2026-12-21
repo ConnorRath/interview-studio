@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 from django.db import models
 
@@ -27,6 +29,12 @@ class Interview(models.Model):
     def has_answers(self) -> bool:
         return self.turns.filter(speaker="Candidate").exists()
 
+    def find_answer(self, quote: str) -> "Turn | None":
+        """The answer this quote comes from, or None if the candidate never said it."""
+        words = plain_words(quote)
+        answers = self.turns.filter(speaker="Candidate") if words else []
+        return next((turn for turn in answers if words in plain_words(turn.text)), None)
+
 
 class Turn(models.Model):
     """One thing said in an interview, by either side."""
@@ -37,3 +45,8 @@ class Turn(models.Model):
 
     class Meta:
         ordering = ["id"]
+
+
+def plain_words(text: str) -> str:
+    """The text without punctuation or capitals, so that only the words are compared."""
+    return " ".join(re.findall(r"\w+", text.lower()))

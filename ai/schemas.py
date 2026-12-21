@@ -26,6 +26,10 @@ class TopicGrade(BaseModel):
     title: str = Field(description="The topic's title, copied from the plan.")
     rating: int = Field(ge=1, le=4, description="1 weak, 2 developing, 3 good, 4 strong.")
     reason: str = Field(description="One or two sentences pointing to what the candidate said.")
+    quote: str = Field(
+        description="The candidate's words that best support the rating: under 25 in a row, copied "
+        "exactly from one answer."
+    )
 
 
 class InterviewGrade(BaseModel):

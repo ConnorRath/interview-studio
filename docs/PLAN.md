@@ -40,7 +40,7 @@ InterviewPlan
   topics: [ title, why_it_matters, background, opening_question ]
 
 InterviewGrade
-  topics: [ title, rating 1-4, reason ]
+  topics: [ title, rating 1-4, reason, quote ]
   strengths: [ up to 2 ]
   improvements: [ up to 2 ]
   practice_next
