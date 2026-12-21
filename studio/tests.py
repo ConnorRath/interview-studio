@@ -108,6 +108,7 @@ class WebsiteTests(TestCase):
         with patch("studio.views.make_plan", return_value=PLAN):
             self.assertContains(self.client.post(response.request["PATH_INFO"], follow=True), "Go to the interview")
 
+    @patch.dict("os.environ", LIVEKIT_URL="wss://test", LIVEKIT_API_KEY="key", LIVEKIT_API_SECRET="s" * 32)
     def test_browser_may_only_join_its_own_room(self) -> None:
         claims = api.TokenVerifier().verify(room_access(7)["token"])
         self.assertEqual((claims.video.room, claims.video.can_publish_sources), ("interview-7", ["microphone"]))
