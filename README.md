@@ -60,33 +60,39 @@ out on purpose.
 ## Run it yourself
 
 You need Python 3.12, an [OpenRouter](https://openrouter.ai) key with some credit, and a
-[LiveKit Cloud](https://cloud.livekit.io) project, which carries the audio. These commands are
-for PowerShell. On macOS or Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`.
+[LiveKit Cloud](https://cloud.livekit.io) project, which carries the audio. In the project
+folder, make a virtual environment and activate it:
 
-```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-.venv\Scripts\python manage.py migrate
-.venv\Scripts\python manage.py createsuperuser
+```shell
+python -m venv .venv
+source .venv/bin/activate   # on Windows: .venv\Scripts\activate
+```
+
+Then set up the app:
+
+```shell
+python -m pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py createsuperuser
 ```
 
 The tests already work at this point. They are offline, so they need no keys and cost nothing:
 
-```powershell
-.venv\Scripts\python manage.py test
+```shell
+python manage.py test
 ```
 
 Next, open `.env` and add your keys. Its notes say what each one is for.
 
-Then run these side by side, each in its own terminal:
+Then run these side by side, each in its own terminal with the environment activated:
 
-```powershell
-.venv\Scripts\python manage.py runserver
+```shell
+python manage.py runserver
 ```
 
-```powershell
-.venv\Scripts\python manage.py interviewer
+```shell
+python manage.py interviewer
 ```
 
 Open http://localhost:8000 and sign in with the account you made above. To try it without your
