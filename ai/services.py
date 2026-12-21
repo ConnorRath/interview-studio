@@ -28,7 +28,7 @@ INTERVIEWER_MODEL = "deepseek/deepseek-v4.1-flash-1017"
 MODEL_HOST = {"only": ["nebius/fp4"], "allow_fallbacks": False}
 # Off, because a plan takes about 2 seconds without it and 14 with it.
 REASONING = "none"
-GIVE_UP_AFTER = 60  # seconds to wait for a plan or grade
+GIVE_UP_AFTER = 20  # seconds to wait for a plan or grade, which is then tried twice more
 
 SPEECH_TO_TEXT_MODEL = "nvidia/parakeet-tdt-0.6b-v3"
 TEXT_TO_SPEECH_MODEL = "mistralai/voxtral-mini-tts-2603"
