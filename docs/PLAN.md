@@ -4,8 +4,8 @@
 
 Give it your resume and a job posting. It holds a spoken mock interview, then grades it.
 
-Build the simplest version that works. Add checks, tests and guardrails afterward, where
-real use shows they are needed.
+Build the simplest version that works. Add checks and guardrails only where real use shows
+they are needed.
 
 ## How it works
 
@@ -61,8 +61,8 @@ ai/
   grade.py        one call
   schemas.py      the two outputs above
   prompts.py      every prompt
-  terminal.py     runs each step without the website; deleted once the website works
-studio/           Django app: pages, forms, file reading
+  terminal.py     runs each step without the website
+studio/           Django app: pages, forms, file reading, tables, tests, and the voice agent command
 ```
 
 - **Swapping a service** means editing `services.py` only. The other files never name a
@@ -85,7 +85,7 @@ interview length.
    long, so the longest wait was shortened. Fine-tune once the website works.
 2. **Grade.** *Done.* One call on a saved transcript.
 3. **Web pages** on the current design, connected to the voice agent. *Done.*
-4. **One-page README and a short demo video.**
+4. **README.** *Done.* **A short demo video** comes next.
 
 ## Later, not now
 

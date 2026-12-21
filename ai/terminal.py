@@ -1,4 +1,4 @@
-"""Try each step from the terminal. The web app will replace this file.
+"""Try each step from the terminal, without the website.
 
     python -m ai.terminal plan resume.pdf job.txt [notes.txt]
     python -m ai.terminal console      hold the interview
