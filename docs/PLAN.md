@@ -61,13 +61,12 @@ ai/
   grade.py        one call
   schemas.py      the two outputs above
   prompts.py      every prompt
-  terminal.py     runs each step without the website
 studio/           Django app: pages, forms, file reading, tables, tests, and the voice agent command
 ```
 
 - **Swapping a service** means editing `services.py` only. The other files never name a
-  provider. LiveKit itself also appears in the voice agent, `terminal.py`, `studio/rooms.py`
-  and the interview page.
+  provider. LiveKit itself also appears in the voice agent, `studio/rooms.py` and the
+  interview page.
 - **Each step stands alone:** Plan returns data, Interview takes a plan and returns a
   transcript, Grade takes both. None of them touch the website or database.
 - **Three tables:** `Application`, `Interview`, `Turn`.

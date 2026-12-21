@@ -24,7 +24,7 @@ to 16 AI calls. It was slow, and I could no longer say exactly which calls, prom
 were running, or explain every part of the code.
 
 So I started again with a narrower goal: plan, interview, grade. I wanted direct control over
-everything the AI does. This version is about 750 lines of Python, not counting tests, and you
+everything the AI does. This version is under 700 lines of Python, not counting tests, and you
 can read every prompt in [one file](ai/prompts.py). [The plan](docs/PLAN.md) lists what I left
 out on purpose.
 
@@ -59,9 +59,9 @@ out on purpose.
 
 ## Run it yourself
 
-You need Python 3.12 and an [OpenRouter](https://openrouter.ai) key with some credit. These
-commands are for PowerShell. On macOS or Linux, use `.venv/bin/python` instead of
-`.venv\Scripts\python`.
+You need Python 3.12, an [OpenRouter](https://openrouter.ai) key with some credit, and a
+[LiveKit Cloud](https://cloud.livekit.io) project, which carries the audio. These commands are
+for PowerShell. On macOS or Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -79,9 +79,7 @@ The tests already work at this point. They are offline, so they need no keys and
 
 Next, open `.env` and add your keys. Its notes say what each one is for.
 
-**On the website.** Spoken interviews need a [LiveKit Cloud](https://cloud.livekit.io) project,
-which carries the audio. Run these side by side, each in its own terminal, then open
-http://localhost:8000 and sign in with the account you made above:
+Then run these side by side, each in its own terminal:
 
 ```powershell
 .venv\Scripts\python manage.py runserver
@@ -91,17 +89,13 @@ http://localhost:8000 and sign in with the account you made above:
 .venv\Scripts\python manage.py interviewer
 ```
 
-**In the terminal.** This needs only the OpenRouter key, and uses a made-up resume and job:
+Open http://localhost:8000 and sign in with the account you made above. To try it without your
+own documents, upload the made-up resume and job posting in `ai/samples/`.
 
-```powershell
-.venv\Scripts\python -m ai.terminal plan ai\samples\resume.txt ai\samples\job.txt
-.venv\Scripts\python -m ai.terminal console
-.venv\Scripts\python -m ai.terminal grade
-```
-
-**Privacy.** The text of your resume, the job posting and the interview is sent to AI providers
-through OpenRouter. On the website, the audio also passes through LiveKit. Transcripts and
-grades are saved on your computer; recordings are not.
+**Privacy.** Only the account that uploaded a resume can open its plan, interviews and grades.
+Uploaded files are not kept, only their text. That text and the transcripts are saved,
+unencrypted, in the database on your computer; audio is not. The text also goes to AI providers
+through OpenRouter, and the audio passes through LiveKit.
 
 ## Code
 
@@ -113,7 +107,6 @@ grades are saved on your computer; recordings are not.
 | `ai/schemas.py` | The structured outputs the AI must return |
 | `ai/prompts.py` | Every prompt |
 | `ai/services.py` | Every model, voice, provider and timing setting |
-| `ai/terminal.py` | Runs each step without the website |
 | `studio/` | The website's pages, forms, file reading, database tables and tests |
 | `studio/rooms.py` | Lets a browser into a LiveKit room and calls the voice agent |
 | `studio/management/commands/interviewer.py` | The voice agent for the website |
